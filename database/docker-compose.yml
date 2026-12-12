@@ -1,0 +1,16 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:19.0
+    container_name: db_ecom
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_MULTIPLE_DATABASE: dbproduto, dbcompraspedidos, dbcomprasclientes
+    ports:
+      - "5555:5432"
+    volumes:
+      -./data:/var/lib/postgresql/data
+    
